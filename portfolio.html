@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rushabh Somase | Engineering Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --card: #13131a;
+      --card2: #1a1a26;
+      --accent: #e8a45a;
+      --accent2: #c97fd4;
+      --text: #eeeaf2;
+      --muted: #8a8499;
+      --border: rgba(232,164,90,0.15);
+      --glow: rgba(232,164,90,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background blobs */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #e8a45a, transparent 70%);
+      top: -200px; right: -200px;
+    }
+    body::after {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #c97fd4, transparent 70%);
+      bottom: -150px; left: -150px;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 44px;
+      margin-bottom: 28px;
+      box-shadow: 0 0 60px var(--glow);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent), var(--accent2), var(--accent));
+      animation: spin 6s linear infinite;
+    }
+    .avatar-wrap img {
+      position: relative;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--card);
+      display: block;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+    .hero-text .role {
+      font-size: 0.95rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .badge {
+      background: rgba(232,164,90,0.1);
+      border: 1px solid rgba(232,164,90,0.25);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .badge.purple {
+      background: rgba(201,127,212,0.1);
+      border-color: rgba(201,127,212,0.25);
+      color: var(--accent2);
+    }
+
+    /* ── SECTION CARDS ── */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 36px;
+      margin-bottom: 20px;
+      animation: fadeUp 0.7s ease both;
+      box-shadow: 0 2px 30px rgba(0,0,0,0.3);
+    }
+    .section:nth-child(2) { animation-delay: 0.1s; }
+    .section:nth-child(3) { animation-delay: 0.2s; }
+    .section:nth-child(4) { animation-delay: 0.3s; }
+    .section:nth-child(5) { animation-delay: 0.4s; }
+    .section:nth-child(6) { animation-delay: 0.5s; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    p {
+      color: #b8b2c8;
+      line-height: 1.75;
+      font-size: 0.95rem;
+    }
+
+    /* ── SKILLS GRID ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .skill-card {
+      background: var(--card2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      border-color: var(--border);
+    }
+    .skill-card .sk-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .skill-card .sk-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ── INFO ROW ── */
+    .info-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .info-item {
+      background: var(--card2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .info-item .info-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .info-item .info-val {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ── TIMELINE (highlights) ── */
+    .timeline { list-style: none; }
+    .timeline li {
+      display: flex;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .timeline li:last-child { border-bottom: none; }
+    .tl-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 6px;
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .tl-dot.purple { background: var(--accent2); box-shadow: 0 0 8px var(--accent2); }
+    .tl-text { font-size: 0.9rem; color: #b8b2c8; line-height: 1.6; }
+    .tl-text strong { color: var(--text); font-weight: 600; }
+
+    /* ── CONTACT ── */
+    .contact-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .contact-card {
+      flex: 1;
+      min-width: 200px;
+      background: var(--card2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .contact-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .contact-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-icon.li { background: rgba(0,119,181,0.15); color: #0a66c2; }
+    .contact-icon.em { background: rgba(232,164,90,0.12); color: var(--accent); }
+    .contact-detail .label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .contact-detail .val { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+
+    /* ── CTA ── */
+    .cta-wrap { text-align: center; margin-top: 32px; }
+    .btn-resume {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0c0c0f;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(232,164,90,0.3);
+    }
+    .btn-resume:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 32px rgba(232,164,90,0.45);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0 20px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { flex-direction: column; text-align: center; padding: 28px 22px; }
+      .hero-badges { justify-content: center; }
+      .info-row { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .section { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="avatar-wrap">
+<img src="file:///C:/Users/RISHABH SOMASE/Pictures/my-photo.jpg" alt="Rushabh Somase">    </div>
+    <div class="hero-text">
+      <h1>Rushabh Somase</h1>
+      <p class="role">Engineering Student · AI &amp; ML · FY</p>
+      <div class="hero-badges">
+        <span class="badge">MIT Academy of Engineering</span>
+        <span class="badge">AiMl Branch</span>
+        <span class="badge purple">First Year</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section">
+    <div class="section-label">About Me</div>
+    <p>
+      My name is Rushabh Somase. I am 18 years old and currently pursuing my studies in engineering. I am a curious and hardworking person who enjoys learning new things and improving my skills. I have a strong interest in technology and problem-solving. My goal is to gain good knowledge in my field and build a successful career.
+    </p>
+  </div>
+
+  <!-- HIGHLIGHTS / TIMELINE -->
+  <div class="section">
+    <div class="section-label">Highlights</div>
+    <ul class="timeline">
+      <li>
+        <span class="tl-dot"></span>
+        <span class="tl-text"><strong>Enrolled at MIT Academy of Engineering</strong> — Started B.E. in Artificial Intelligence &amp; Machine Learning (2025).</span>
+      </li>
+      <li>
+        <span class="tl-dot purple"></span>
+        <span class="tl-text"><strong>Web Development Journey</strong> — Built foundational skills in HTML and CSS; actively developing portfolio projects.</span>
+      </li>
+      <li>
+        <span class="tl-dot"></span>
+        <span class="tl-text"><strong>C++ Programming</strong> — Practicing data structures and problem-solving as part of core curriculum.</span>
+      </li>
+      <li>
+        <span class="tl-dot purple"></span>
+        <span class="tl-text"><strong>CAD &amp; Design Tools</strong> — Gained hands-on exposure to AutoCAD, bridging engineering design with digital tooling.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ACADEMIC INFO -->
+  <div class="section">
+    <div class="section-label">Academic Info</div>
+    <div class="info-row">
+      <div class="info-item">
+        <div class="info-label">College</div>
+        <div class="info-val">MIT Academy of Engineering</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Branch</div>
+        <div class="info-val">Artificial Intelligence &amp; ML</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">PRN No.</div>
+        <div class="info-val">202501110024</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Year</div>
+        <div class="info-val">First Year (FY)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section">
+    <div class="section-label">Technical Skills</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="sk-label">Languages</div>
+        <div class="sk-value">C++, HTML, CSS</div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-label">Tools</div>
+        <div class="sk-value">AutoCAD, MS Office</div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-label">Interests</div>
+        <div class="sk-value">Web Dev, Engineering Design</div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-label">Soft Skills</div>
+        <div class="sk-value">Discipline, Continuous Learning</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section">
+    <div class="section-label">Connect With Me</div>
+    <div class="contact-row">
+      <a href="https://www.linkedin.com/in/rushabh-somase-074662381/" target="_blank" class="contact-card">
+        <div class="contact-icon li">in</div>
+        <div class="contact-detail">
+          <div class="label">LinkedIn</div>
+          <div class="val">View Profile</div>
+        </div>
+      </a>
+      <a href="mailto:somaserushabh10@gmail.com" class="contact-card">
+        <div class="contact-icon em">✉</div>
+        <div class="contact-detail">
+          <div class="label">Email</div>
+          <div class="val">somaserushabh10@gmail.com</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <a href="#" class="btn-resume">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download My Resume
+    </a>
+  </div>
+
+</div>
+</body>
+</html>
